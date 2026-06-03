@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python Stock Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Dow Jones daily gainers</p>
+          <h1>Python Stock Monitor</h1>
+        </div>
+        <div id="status" class="status" role="status">Loading market data</div>
+      </header>
+
+      <section class="dashboard" aria-label="Stock monitor dashboard">
+        <div class="panel list-panel">
+          <div class="panel-header">
+            <h2>Top 10</h2>
+            <button id="refresh-button" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Ticker</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Change</th>
+                  <th scope="col">%</th>
+                </tr>
+              </thead>
+              <tbody id="stock-rows"></tbody>
+            </table>
+          </div>
+          <p id="empty-state" class="muted hidden">No ranked stocks are available.</p>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-header chart-heading">
+            <div>
+              <h2 id="chart-title">Trend</h2>
+              <p id="chart-subtitle" class="muted">Select a stock to view history.</p>
+            </div>
+            <div class="segments" aria-label="Chart duration">
+              <button type="button" data-duration="quarter" class="active">Quarter</button>
+              <button type="button" data-duration="1y">1Y</button>
+              <button type="button" data-duration="3y">3Y</button>
+              <button type="button" data-duration="5y">5Y</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="history-chart" aria-label="Historical closing price chart"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
